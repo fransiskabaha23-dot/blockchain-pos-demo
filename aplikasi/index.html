@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stakeyard — Simulasi Konsensus Proof-of-Stake</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="noise"></div>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-mark">◈</span>
+    <span class="brand-text">STAKEYARD</span>
+  </div>
+  <div class="topbar-sub">simulasi konsensus proof-of-stake</div>
+</header>
+
+<main class="layout">
+
+  <!-- HERO: the chain itself -->
+  <section class="hero">
+    <div class="hero-text">
+      <p class="eyebrow">Ledger #<span id="chainId">7741</span></p>
+      <h1>Siapa yang berhak menulis blok berikutnya?</h1>
+      <p class="hero-sub">Di Proof-of-Stake, hak mengusulkan blok dikocok secara acak — tapi peluangnya berbobot sesuai jumlah stake. Putar undian, lihat siapa terpilih, lalu validator lain memberi attestation. Validator nakal akan di-<em>slash</em>.</p>
+    </div>
+    <div class="hero-actions">
+      <button id="btnPropose" class="btn btn-primary">Mulai ronde →</button>
+      <button id="btnReset" class="btn btn-ghost">Reset chain</button>
+    </div>
+  </section>
+
+  <!-- THE CHAIN -->
+  <section class="chain-rail" aria-label="Rantai blok">
+    <div id="chainTrack" class="chain-track"></div>
+  </section>
+
+  <!-- WORKSPACE -->
+  <section class="workspace">
+
+    <!-- LEFT: validators / stake -->
+    <div class="panel panel-validators">
+      <div class="panel-head">
+        <h2>Validator &amp; Stake</h2>
+        <button id="btnAddValidator" class="btn btn-tiny">+ Tambah validator</button>
+      </div>
+      <div id="validatorList" class="validator-list"></div>
+      <p class="panel-foot">Lebar batang = bobot peluang terpilih sebagai proposer pada ronde berikutnya.</p>
+    </div>
+
+    <!-- CENTER: lottery wheel -->
+    <div class="panel panel-wheel">
+      <div class="panel-head">
+        <h2>Undian berbobot stake</h2>
+        <span id="roundLabel" class="round-label">Ronde 1</span>
+      </div>
+      <div class="wheel-stage">
+        <svg id="wheelSvg" viewBox="0 0 280 280" class="wheel-svg"></svg>
+        <div class="wheel-pointer"></div>
+        <div id="wheelResult" class="wheel-result"></div>
+      </div>
+      <div class="attest-row" id="attestRow" aria-label="Attestation validator"></div>
+    </div>
+
+    <!-- RIGHT: event log -->
+    <div class="panel panel-log">
+      <div class="panel-head">
+        <h2>Log peristiwa</h2>
+        <span class="log-tag">terminal</span>
+      </div>
+      <div id="eventLog" class="event-log"></div>
+    </div>
+
+  </section>
+
+  <!-- BLOCK INSPECTOR -->
+  <section class="inspector" id="inspector" hidden>
+    <div class="panel">
+      <div class="panel-head">
+        <h2>Detail blok terpilih</h2>
+        <button id="btnCloseInspector" class="btn btn-tiny">tutup</button>
+      </div>
+      <div id="inspectorBody" class="inspector-body"></div>
+    </div>
+  </section>
+
+  <footer class="page-foot">
+    <p>Dibuat untuk pembelajaran konsensus blockchain — bukan implementasi kriptografi nyata. HTML · CSS · JS murni.</p>
+  </footer>
+
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
